@@ -15,7 +15,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Reverb v1.10+ expects these keys. This fallback keeps older generated
+        // config files from crashing `php artisan reverb:start`.
+        config([
+            'reverb.servers.reverb.pulse_ingest_interval' => config('reverb.servers.reverb.pulse_ingest_interval', env('REVERB_PULSE_INGEST_INTERVAL', 15)),
+            'reverb.servers.reverb.telescope_ingest_interval' => config('reverb.servers.reverb.telescope_ingest_interval', env('REVERB_TELESCOPE_INGEST_INTERVAL', 15)),
+        ]);
     }
 
     /**
